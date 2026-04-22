@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard - Sales Savvy</title>
+
+  <style>
+
+    :root {
+      --primary: #2F3C4F;
+      --secondary: #506F86;
+      --accent: #FBB040;
+      --bg: #f4f6f9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+    }
+
+    /* ===== TOPBAR ===== */
+
+    .topbar {
+      background: var(--primary);
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar h1 {
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .topbar span {
+      color: #ccc;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    .topbar button {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      padding: 7px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .topbar button:hover {
+      background: #e0a030;
+    }
+
+    /* ===== MAIN ===== */
+
+    .container {
+      max-width: 900px;
+      margin: 80px auto;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 30px;
+    }
+
+    /* ===== CARDS ===== */
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      width: 240px;
+      padding: 35px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: 0.3s;
+      border-top: 5px solid var(--accent);
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <h1>SalesSavvy Admin</h1>
+
+    <div>
+      <span id="adminName">Admin</span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+
+    <div class="title">
+       Admin Dashboard
+    </div>
+
+    <div class="cards">
+
+      <!-- PRODUCT MANAGEMENT -->
+      <div class="card" onclick="goProducts()">
+        <h2> Product Management</h2>
+        <p>Add, edit, and delete products</p>
+      </div>
+
+      <!-- USER MANAGEMENT -->
+      <div class="card" onclick="goUsers()">
+        <h2> User Management</h2>
+        <p>Manage system users</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* Check login session */
+
+    var session = JSON.parse(localStorage.getItem("session") || "null");
+
+    if (!session || session.role !== "admin") {
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("adminName").textContent = session.name;
+    }
+
+    /* Navigation */
+
+    function goProducts() {
+      window.location.href = "product_management.html";
+    }
+
+    function goUsers() {
+      window.location.href = "user_management.html";
+    }
+
+    /* Logout */
+
+    function logout() {
+      localStorage.removeItem("session");
+      window.location.href = "login.html";
+    }
+
+  </script>
+
+</body>
+</html>

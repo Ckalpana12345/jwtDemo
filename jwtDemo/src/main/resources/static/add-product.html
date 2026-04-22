@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add New Product</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+
+.header-bar {
+    background: #2F3C4F;       /* dark navy */
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-bar h1 {
+    color: #FBB040;            /* gold title */
+    font-size: 22px;
+}
+
+.back-button {
+    text-decoration: none;
+    background: #FBB040;       /* gold button */
+    color: #2F3C4F;            /* dark text on gold */
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #e0a030;       /* darker gold on hover */
+}
+
+/* ── Center Container ── */
+
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* ── Main Card ── */
+
+.main-card {
+    width: 95%;
+    max-width: 750px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+
+    /* Left border accent using steel blue */
+    border-left: 6px solid #506F86;
+
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.main-card h2 {
+    margin-bottom: 25px;
+    color: #2F3C4F;            /* dark navy heading */
+    font-size: 20px;
+}
+
+/* ── Form Grid: 2 columns ── */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* full = takes both columns */
+.form-group.full {
+    grid-column: span 2;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2F3C4F;            /* dark navy labels */
+    font-size: 13px;
+}
+
+input,
+select,
+textarea {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    color: #2F3C4F;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #FBB040;              /* gold focus border */
+    box-shadow: 0 0 0 3px rgba(251, 176, 64, 0.2);  /* soft gold glow */
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ── Save Button ── */
+
+.action-btn {
+    margin-top: 22px;
+    background: #FBB040;       /* gold */
+    color: #2F3C4F;            /* dark text */
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background: #e0a030;       /* darker gold */
+}
+
+/* ── Success / Error message box ── */
+
+.alert-box {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff3cd;       /* light gold background */
+    color: #7a5000;            /* dark gold text */
+    font-weight: bold;
+    border-left: 4px solid #FBB040;
+}
+
+/* ── Responsive: 1 column on small screens ── */
+
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-bar">
+    <h1>Add Product</h1>
+    <a href="product_management.html" class="back-button">← Back</a>
+</div>
+
+<!-- FORM CARD -->
+<div class="container">
+    <div class="main-card">
+
+        <h2>Product Details</h2>
+
+        <div class="form-grid">
+
+            <!-- Product Name -->
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="name" placeholder="e.g. Pro CRM Suite" />
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option value="">-- Select Category --</option>
+                    <option value="Software">Software</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Service">Service</option>
+                    <option value="Analytics">Analytics</option>
+                </select>
+            </div>
+
+            <!-- Price -->
+            <div class="form-group">
+                <label>Price ($)</label>
+                <input type="number" id="price" placeholder="e.g. 49.99" step="0.01" />
+            </div>
+
+            <!-- Stock -->
+            <div class="form-group">
+                <label>Stock</label>
+                <input type="number" id="stock" placeholder="e.g. 100" />
+            </div>
+
+            <!-- Description — full width -->
+            <div class="form-group full">
+                <label>Description</label>
+                <textarea id="description" placeholder="Write a short product description..."></textarea>
+            </div>
+
+            <!-- Image URL — full width -->
+            <div class="form-group full">
+                <label>Image URL</label>
+                <input type="text" id="imageUrl" placeholder="e.g. https://example.com/image.jpg" />
+            </div>
+
+        </div>
+
+        <!-- Save Button -->
+        <button class="action-btn" onclick="addProduct()">Save Product</button>
+
+        <!-- Message shown after save -->
+        <div id="messageArea"></div>
+
+    </div>
+</div>
+
+<script>
+
+async function addProduct() {
+
+    // Step 1: Read all field values
+    var name        = document.getElementById("name").value.trim();
+    var category    = document.getElementById("category").value;
+    var price       = document.getElementById("price").value;
+    var stock       = document.getElementById("stock").value;
+    var description = document.getElementById("description").value.trim();
+    var imageUrl    = document.getElementById("imageUrl").value.trim();
+
+    // Step 2: Basic validation
+    if (name === "" || category === "" || price === "" || stock === "") {
+        document.getElementById("messageArea").innerHTML =
+            '<div class="alert-box">⚠️ Please fill in Name, Category, Price and Stock.</div>';
+        return;
+    }
+
+    // Step 3: Build the product object (matches the entity fields)
+    var product = {
+        name:        name,
+        category:    category,
+        price:       parseFloat(price),
+        stock:       parseInt(stock),
+        description: description,
+        imageUrl:    imageUrl
+    };
+
+    // Step 4: Send to backend
+    var response = await fetch("http://localhost:8080/admin/products", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify(product)
+    });
+
+    var result = await response.text();
+
+    // Step 5: Show result message
+    document.getElementById("messageArea").innerHTML =
+        '<div class="alert-box">✅ ' + result + '</div>';
+}
+
+</script>
+
+</body>
+</html>

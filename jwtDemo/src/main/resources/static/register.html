@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register - Sales Savvy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: #2F3C4F;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar h1 { color: #FBB040; margin: 0; font-size: 20px; }
+    .topbar a  { color: #FBB040; text-decoration: none; font-size: 13px; }
+
+    /* Page center */
+    .page {
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* White form card */
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 35px 30px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      color: #2F3C4F;
+      margin: 0 0 5px;
+      font-size: 22px;
+    }
+    .card p {
+      color: #506F86;
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+
+    /* Input fields */
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #2F3C4F;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    input:focus, select:focus {
+      border-color: #FBB040;
+      outline: none;
+    }
+
+    /* Error text */
+    .err {
+      color: red;
+      font-size: 12px;
+      margin-top: -12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* Submit button */
+    button {
+      width: 100%;
+      background: #FBB040;
+      color: #2F3C4F;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #e0a030; }
+
+    /* Success message */
+    .success {
+      background: #e6f5ec;
+      border: 1px solid #b2dfbb;
+      color: #1a6b35;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Bottom link */
+    .link {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #506F86;
+    }
+    .link a { color: #2F3C4F; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <h1>SalesSavvy</h1>
+    <a href="index.html"> Back to Home</a>
+  </div>
+
+  <!-- FORM -->
+  <div class="page">
+    <div class="card">
+
+      <h2>Create Account</h2>
+      <p>Fill in the details to register.</p>
+
+      <!-- shown after register -->
+      <div class="success" id="successMsg"> Account created! Going to login...</div>
+
+      <form onsubmit="doRegister(); return false;">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Jane Doe" />
+        <div class="err" id="nameErr">Please enter your name.</div>
+
+        <label>Username</label>
+        <input type="text" id="username" placeholder="jane_doe" />
+        <div class="err" id="userErr">Username must be 3+ characters.</div>
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Min 6 characters" />
+        <div class="err" id="passErr">Password must be 6+ characters.</div>
+
+        <button type="submit">Register</button>
+      </form>
+
+      <div class="link">Already have an account? <a href="login.html">Sign In</a></div>
+
+    </div>
+  </div>
+
+  <script>
+    function doRegister() {
+
+      // Read values
+      var name     = document.getElementById("name").value.trim();
+      var username = document.getElementById("username").value.trim();
+      var password = document.getElementById("password").value;
+      var role     = "customer";
+
+      // Hide errors
+      document.getElementById("nameErr").style.display = "none";
+      document.getElementById("userErr").style.display = "none";
+      document.getElementById("passErr").style.display = "none";
+
+      // Check errors
+      var ok = true;
+      if (name === "")         { document.getElementById("nameErr").style.display = "block"; ok = false; }
+      if (username.length < 3) { document.getElementById("userErr").style.display = "block"; ok = false; }
+      if (password.length < 6) { document.getElementById("passErr").style.display = "block"; ok = false; }
+
+      if (!ok) return;
+
+      // Save user
+      var users = JSON.parse(localStorage.getItem("users") || "[]");
+      users.push({ name, username, password, role });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // Show success then go to login
+      document.getElementById("successMsg").style.display = "block";
+      setTimeout(function() { window.location.href = "login.html"; }, 1500);
+    }
+  </script>
+
+</body>
+</html>

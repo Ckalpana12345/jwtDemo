@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Product</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+
+.header-bar {
+    background: #2F3C4F;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-bar h1 {
+    color: #FBB040;
+    font-size: 22px;
+}
+
+.back-button {
+    text-decoration: none;
+    background: #FBB040;
+    color: #2F3C4F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #e0a030;
+}
+
+/* ── Center Container ── */
+
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* ── Main Card ── */
+
+.main-card {
+    width: 95%;
+    max-width: 750px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border-left: 6px solid #506F86;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.main-card h2 {
+    margin-bottom: 20px;
+    color: #2F3C4F;
+    font-size: 20px;
+}
+
+/* ── Search row ── */
+
+.search-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.search-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2F3C4F;
+    font-size: 13px;
+}
+
+input {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    color: #2F3C4F;
+}
+
+input:focus {
+    outline: none;
+    border-color: #FBB040;
+    box-shadow: 0 0 0 3px rgba(251, 176, 64, 0.2);
+}
+
+input:disabled {
+    background: #f0f4f8;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* ── Divider ── */
+
+.divider {
+    border: none;
+    border-top: 1px solid #e0e8f0;
+    margin-bottom: 22px;
+}
+
+/* ── Product Preview ── */
+
+.preview-section {
+    display: none;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.preview-item {
+    background: #f8faff;
+    border: 1px solid #e0e8f0;
+    border-radius: 8px;
+    padding: 12px 15px;
+}
+
+.preview-item .p-label {
+    font-size: 12px;
+    color: #506F86;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.preview-item .p-value {
+    font-size: 15px;
+    font-weight: bold;
+    color: #2F3C4F;
+}
+
+.preview-item.full {
+    grid-column: span 2;
+}
+
+/* ── Warning box ── */
+
+.warning-box {
+    background: #fff3cd;
+    border: 1px solid #FBB040;
+    border-left: 4px solid #e0a030;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #7a5000;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.warning-box strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+/* ── Buttons ── */
+
+.fetch-btn {
+    background: #506F86;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.fetch-btn:hover { background: #2F3C4F; }
+
+.delete-btn {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-btn:hover { background: #a93226; }
+
+.cancel-btn {
+    background: white;
+    color: #506F86;
+    border: 2px solid #506F86;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.cancel-btn:hover { background: #f0f4f8; }
+
+/* ── Alert message ── */
+
+.alert-box {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff3cd;
+    color: #7a5000;
+    font-weight: bold;
+    border-left: 4px solid #FBB040;
+}
+
+.alert-success {
+    background: #e6f5ec;
+    color: #1a6b35;
+    border-left: 4px solid #28a745;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+    .preview-grid { grid-template-columns: 1fr; }
+    .preview-item.full { grid-column: span 1; }
+    .search-row { flex-direction: column; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-bar">
+    <h1>Delete Product</h1>
+    <a href="product_management.html" class="back-button">← Back</a>
+</div>
+
+<!-- CARD -->
+<div class="container">
+    <div class="main-card">
+
+        <h2>Search Product by ID</h2>
+
+        <!-- Step 1: Enter ID and fetch -->
+        <div class="search-row">
+            <div class="form-group">
+                <label>Product ID</label>
+                <input type="number" id="searchId" placeholder="e.g. 1" />
+            </div>
+            <button class="fetch-btn" onclick="fetchProduct()">🔍 Fetch Product</button>
+        </div>
+
+        <!-- Message area -->
+        <div id="messageArea"></div>
+
+        <!-- Step 2: Preview + confirm delete -->
+        <div class="preview-section" id="previewSection">
+
+            <hr class="divider" />
+
+            <h2>Product Preview</h2>
+
+            <div class="preview-grid">
+
+                <div class="preview-item">
+                    <div class="p-label">Product ID</div>
+                    <div class="p-value" id="dId">—</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="p-label">Product Name</div>
+                    <div class="p-value" id="dName">—</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="p-label">Category</div>
+                    <div class="p-value" id="dCategory">—</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="p-label">Price</div>
+                    <div class="p-value" id="dPrice">—</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="p-label">Stock</div>
+                    <div class="p-value" id="dStock">—</div>
+                </div>
+
+                <div class="preview-item">
+                    <div class="p-label">Image URL</div>
+                    <div class="p-value" id="dImageUrl" style="word-break: break-all; font-size:13px;">—</div>
+                </div>
+
+                <div class="preview-item full">
+                    <div class="p-label">Description</div>
+                    <div class="p-value" id="dDescription" style="font-weight: normal; font-size: 14px;">—</div>
+                </div>
+
+            </div>
+
+            <!-- Warning before delete -->
+            <div class="warning-box">
+                <strong>⚠️ Are you sure you want to delete this product?</strong>
+                This action cannot be undone. The product will be permanently removed.
+            </div>
+
+            <!-- Action buttons -->
+            <div>
+                <button class="cancel-btn" onclick="cancelDelete()">✕ Cancel</button>
+                <button class="delete-btn" onclick="deleteProduct()">🗑 Yes, Delete</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    var fetchedId = null;
+
+    async function fetchProduct() {
+
+        var id = document.getElementById("searchId").value.trim();
+
+        if (id === "") {
+            document.getElementById("messageArea").innerHTML =
+                '<div class="alert-box">⚠️ Please enter a Product ID.</div>';
+            return;
+        }
+
+        var response = await fetch("/getProduct/" + id);
+
+        if (!response.ok) {
+            document.getElementById("messageArea").innerHTML =
+                '<div class="alert-box">❌ No product found with ID ' + id + '.</div>';
+            document.getElementById("previewSection").style.display = "none";
+            fetchedId = null;
+            return;
+        }
+
+        var product = await response.json();
+        fetchedId = product.id;
+
+        document.getElementById("messageArea").innerHTML = "";
+
+        document.getElementById("dId").textContent          = product.id;
+        document.getElementById("dName").textContent        = product.name;
+        document.getElementById("dCategory").textContent    = product.category;
+        document.getElementById("dPrice").textContent       = "$" + parseFloat(product.price).toFixed(2);
+        document.getElementById("dStock").textContent       = product.stock;
+        document.getElementById("dDescription").textContent = product.description;
+        document.getElementById("dImageUrl").textContent    = product.imageUrl || "—";
+
+        document.getElementById("previewSection").style.display = "block";
+    }
+
+    async function deleteProduct() {
+
+        if (fetchedId === null) { return; }
+
+        var response = await fetch("http://localhost:8080/admin/products/{id}" + fetchedId, {
+            method: "DELETE"
+        });
+
+        var result = await response.text();
+
+        document.getElementById("messageArea").innerHTML =
+            '<div class="alert-box alert-success">✅ ' + result + '</div>';
+
+        document.getElementById("previewSection").style.display = "none";
+        document.getElementById("searchId").value = "";
+        fetchedId = null;
+    }
+
+    function cancelDelete() {
+        document.getElementById("previewSection").style.display = "none";
+        document.getElementById("searchId").value = "";
+        document.getElementById("messageArea").innerHTML = "";
+        fetchedId = null;
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Products</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* Top Bar */
+
+.topbar {
+    background-color: #2F3C4F;   /* dark navy */
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    color: #FBB040;              /* gold logo text */
+}
+
+.home-link {
+    text-decoration: none;
+    background-color: #FBB040;   /* gold button */
+    color: #2F3C4F;              /* dark text on gold */
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.home-link:hover {
+    background-color: #e0a030;   /* slightly darker gold on hover */
+}
+
+/* Content */
+
+.wrapper {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+/* Cards Layout */
+
+.cards-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    justify-content: center;
+}
+
+/* Card */
+
+.action-card {
+    background: white;
+    width: 250px;
+    padding: 28px 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    border-top: 4px solid #FBB040;   /* gold top border accent */
+    transition: transform 0.2s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-6px);
+}
+
+.action-card h3 {
+    margin-bottom: 12px;
+    color: #2F3C4F;              /* dark navy heading */
+}
+
+.action-card p {
+    font-size: 14px;
+    color: #506F86;              /* steel blue description text */
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Button */
+
+.open-btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #506F86;   /* steel blue button */
+    color: white;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.open-btn:hover {
+    background-color: #2F3C4F;   /* dark navy on hover */
+}
+
+.footer {
+    text-align: center;
+    padding: 15px;
+    color: #506F86;              /* steel blue footer text */
+    margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <h1>Product Services</h1>
+
+	<button class="home-link" onclick="goHome()">
+	     Back
+	</button>
+
+</div>
+
+<div class="wrapper">
+
+    <div class="cards-area">
+
+        <div class="action-card">
+            <h3>Add Product</h3>
+            <p>
+                Register a new product and store its information.
+            </p>
+            <a href="add-product.html" class="open-btn">
+                Go
+            </a>
+        </div>
+
+        <div class="action-card">
+            <h3>Edit Product</h3>
+            <p>
+                Update product name, price, or quantity.
+            </p>
+            <a href="update_product.html" class="open-btn">
+                Go
+            </a>
+        </div>
+
+        <div class="action-card">
+            <h3>Remove Product</h3>
+            <p>
+                Delete a product record using its ID.
+            </p>
+            <a href="delete_product.html" class="open-btn">
+                Go
+            </a>
+        </div>
+
+        <div class="action-card">
+            <h3>Find Product</h3>
+            <p>
+                Search and display a product by ID.
+            </p>
+            <a href="search_product.html" class="open-btn">
+                Go
+            </a>
+        </div>
+
+        <div class="action-card">
+            <h3>All Products</h3>
+            <p>
+                View the complete list of available products.
+            </p>
+            <a href="view_all_products.html" class="open-btn">
+                Go
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Product Management Module
+</div>
+<script>
+function goHome() {
+    window.location.href = "admin_home.html";
+}
+</script>
+
+</body>
+</html>

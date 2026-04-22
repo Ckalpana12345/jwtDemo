@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sales Savvy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: #2F3C4F;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar h1 {
+      color: #FBB040;
+      margin: 0;
+      font-size: 22px;
+    }
+    .topbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+      padding: 7px 16px;
+      border: 1px solid white;
+      border-radius: 5px;
+    }
+    .topbar a:last-child {
+      background: #FBB040;
+      color: #2F3C4F;
+      border: none;
+      font-weight: bold;
+    }
+
+    /* Middle section */
+    .center {
+      text-align: center;
+      padding: 60px 20px;
+      flex: 1;
+    }
+    .center h2 {
+      font-size: 32px;
+      color: #2F3C4F;
+    }
+    .center p {
+      color: #506F86;
+      font-size: 16px;
+      margin: 10px 0 30px;
+    }
+    .center a {
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 15px;
+      margin: 5px;
+      display: inline-block;
+    }
+    .btn-blue {
+      background: #2F3C4F;
+      color: white;
+    }
+    .btn-gold {
+      background: #FBB040;
+      color: #2F3C4F;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      background: #2F3C4F;
+      color: #aaa;
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <h1>SalesSavvy</h1>
+    <div>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="center">
+    <h2>Welcome to Sales Savvy</h2>
+    <p>Manage products, track orders and grow your sales - all in one place.</p>
+    <a href="register.html" class="btn-gold">Get Started</a>
+    <a href="login.html"    class="btn-blue">Sign In</a>
+  </div>
+
+  <footer>&copy; 2025 SalesSavvy</footer>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Product</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+
+.header-bar {
+    background: #2F3C4F;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-bar h1 { color: #FBB040; font-size: 21px; }
+
+.back-btn {
+    background: #FBB040;
+    color: #2F3C4F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-btn:hover { background: #e0a030; }
+
+/* ── Search Box ── */
+
+.search-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 40px 20px 0;
+}
+
+.search-box {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    border-top: 5px solid #FBB040;   /* gold top border — different from update page */
+}
+
+.search-box h2 {
+    color: #2F3C4F;
+    font-size: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #2F3C4F;
+    margin-bottom: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #FBB040;
+    box-shadow: 0 0 0 3px rgba(251,176,64,0.2);
+}
+
+.search-btn {
+    width: 100%;
+    background: #506F86;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-btn:hover { background: #2F3C4F; }
+
+/* ── Result Card ── */
+
+.result-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 25px 20px 40px;
+}
+
+.result-card {
+    background: #2F3C4F;          /* dark navy card — different look */
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    display: none;                 /* hidden until search */
+}
+
+/* Each row in result */
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.result-row:last-child { border-bottom: none; }
+
+.r-label {
+    font-size: 12px;
+    color: #aabcc9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.r-value {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    text-align: right;
+    max-width: 60%;
+    word-break: break-word;
+}
+
+/* Price gets gold color */
+.r-value.gold { color: #FBB040; font-size: 18px; }
+
+/* ── Alert message ── */
+
+.alert {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    display: none;
+}
+
+.alert.error {
+    background: #fff3cd;
+    color: #7a5000;
+    border-left: 4px solid #FBB040;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header-bar">
+    <h1>Search Product</h1>
+    <a href="product_management.html" class="back-btn">← Back</a>
+</div>
+
+<!-- SEARCH BOX -->
+<div class="search-wrap">
+    <div class="search-box">
+        <h2> Find Product by ID</h2>
+
+        <input type="number" id="searchId" placeholder="Enter Product ID" />
+
+        <button class="search-btn" onclick="searchProduct()">Search</button>
+
+        <!-- Error message -->
+        <div class="alert error" id="alertMsg"></div>
+    </div>
+</div>
+
+<!-- RESULT CARD (shown after search) -->
+<div class="result-wrap">
+    <div class="result-card" id="resultCard">
+
+        <div class="result-row">
+            <span class="r-label">ID</span>
+            <span class="r-value" id="rId">—</span>
+        </div>
+
+        <div class="result-row">
+            <span class="r-label">Name</span>
+            <span class="r-value" id="rName">—</span>
+        </div>
+
+        <div class="result-row">
+            <span class="r-label">Category</span>
+            <span class="r-value" id="rCategory">—</span>
+        </div>
+
+        <div class="result-row">
+            <span class="r-label">Price</span>
+            <span class="r-value gold" id="rPrice">—</span>
+        </div>
+
+        <div class="result-row">
+            <span class="r-label">Stock</span>
+            <span class="r-value" id="rStock">—</span>
+        </div>
+
+        <div class="result-row">
+            <span class="r-label">Description</span>
+            <span class="r-value" id="rDescription">—</span>
+        </div>
+
+        <div class="result-row">
+            <span class="r-label">Image URL</span>
+            <span class="r-value" id="rImageUrl" style="font-size:12px;">—</span>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    async function searchProduct() {
+
+        var id      = document.getElementById("searchId").value.trim();
+        var alert   = document.getElementById("alertMsg");
+        var card    = document.getElementById("resultCard");
+
+        // Hide old results and messages
+        alert.style.display = "none";
+        card.style.display  = "none";
+
+        // Check input
+        if (id === "") {
+            alert.textContent    = "⚠️ Please enter a Product ID.";
+            alert.style.display  = "block";
+            return;
+        }
+
+        var response = await fetch("http://localhost:8080/admin/products/{id}" + id);
+
+        // Not found
+        if (!response.ok) {
+            alert.textContent   = "❌ No product found with ID " + id + ".";
+            alert.style.display = "block";
+            return;
+        }
+
+        // Fill result card
+        var p = await response.json();
+
+        document.getElementById("rId").textContent          = p.id;
+        document.getElementById("rName").textContent        = p.name;
+        document.getElementById("rCategory").textContent    = p.category;
+        document.getElementById("rPrice").textContent       = "$" + parseFloat(p.price).toFixed(2);
+        document.getElementById("rStock").textContent       = p.stock;
+        document.getElementById("rDescription").textContent = p.description;
+        document.getElementById("rImageUrl").textContent    = p.imageUrl || "—";
+
+        // Show the result card
+        card.style.display = "block";
+    }
+
+</script>
+
+</body>
+</html>

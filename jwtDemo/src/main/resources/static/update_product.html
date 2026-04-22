@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Product</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+
+.header-bar {
+    background: #2F3C4F;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-bar h1 {
+    color: #FBB040;
+    font-size: 22px;
+}
+
+.back-button {
+    text-decoration: none;
+    background: #FBB040;
+    color: #2F3C4F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #e0a030;
+}
+
+/* ── Center Container ── */
+
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* ── Main Card ── */
+
+.main-card {
+    width: 95%;
+    max-width: 750px;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border-left: 6px solid #506F86;   /* steel blue left accent */
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.main-card h2 {
+    margin-bottom: 20px;
+    color: #2F3C4F;
+    font-size: 20px;
+}
+
+/* ── Search row (ID + Fetch button) ── */
+
+.search-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.search-row .form-group {
+    flex: 1;
+}
+
+/* ── Form Grid: 2 columns ── */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* full = takes both columns */
+.form-group.full {
+    grid-column: span 2;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #2F3C4F;
+    font-size: 13px;
+}
+
+input,
+select,
+textarea {
+    padding: 11px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    color: #2F3C4F;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #FBB040;
+    box-shadow: 0 0 0 3px rgba(251, 176, 64, 0.2);
+}
+
+/* Disabled fields look different so user knows they can't edit ID */
+input:disabled {
+    background: #f0f4f8;
+    color: #888;
+    cursor: not-allowed;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ── Divider line between search and form ── */
+
+.divider {
+    border: none;
+    border-top: 1px solid #e0e8f0;
+    margin-bottom: 22px;
+}
+
+/* ── Buttons ── */
+
+.fetch-btn {
+    background: #506F86;       /* steel blue fetch button */
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.fetch-btn:hover {
+    background: #2F3C4F;
+}
+
+.action-btn {
+    margin-top: 22px;
+    background: #FBB040;       /* gold save button */
+    color: #2F3C4F;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background: #e0a030;
+}
+
+/* ── Message box ── */
+
+.alert-box {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff3cd;
+    color: #7a5000;
+    font-weight: bold;
+    border-left: 4px solid #FBB040;
+}
+
+/* Form is hidden until product is fetched */
+.form-section {
+    display: none;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+    .search-row { flex-direction: column; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-bar">
+    <h1>Update Product</h1>
+    <a href="product_management.html" class="back-button">← Back</a>
+</div>
+
+<!-- CARD -->
+<div class="container">
+    <div class="main-card">
+
+        <h2>Search Product by ID</h2>
+
+        <!-- Step 1: Enter ID and fetch product -->
+        <div class="search-row">
+            <div class="form-group">
+                <label>Product ID</label>
+                <input type="number" id="searchId" placeholder="e.g. 1" />
+            </div>
+            <button class="fetch-btn" onclick="fetchProduct()">🔍 Fetch Product</button>
+        </div>
+
+        <!-- Message area (shown if product not found) -->
+        <div id="messageArea"></div>
+
+        <!-- Step 2: Edit form (shown after product is fetched) -->
+        <div class="form-section" id="formSection">
+
+            <hr class="divider" />
+
+            <h2>Edit Product Details</h2>
+
+            <div class="form-grid">
+
+                <!-- ID (read only — user cannot change the ID) -->
+                <div class="form-group">
+                    <label>Product ID (Read Only)</label>
+                    <input type="number" id="productId" disabled />
+                </div>
+
+                <!-- Product Name -->
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="name" placeholder="e.g. Pro CRM Suite" />
+                </div>
+
+                <!-- Category -->
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="">-- Select Category --</option>
+                        <option value="Software">Software</option>
+                        <option value="Hardware">Hardware</option>
+                        <option value="Service">Service</option>
+                        <option value="Analytics">Analytics</option>
+                    </select>
+                </div>
+
+                <!-- Price -->
+                <div class="form-group">
+                    <label>Price ($)</label>
+                    <input type="number" id="price" placeholder="e.g. 49.99" step="0.01" />
+                </div>
+
+                <!-- Stock -->
+                <div class="form-group">
+                    <label>Stock</label>
+                    <input type="number" id="stock" placeholder="e.g. 100" />
+                </div>
+
+                <!-- Description - full width -->
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea id="description" placeholder="Write a short product description..."></textarea>
+                </div>
+
+                <!-- Image URL - full width -->
+                <div class="form-group full">
+                    <label>Image URL</label>
+                    <input type="text" id="imageUrl" placeholder="e.g. https://example.com/image.jpg" />
+                </div>
+
+            </div>
+
+            <!-- Update Button -->
+            <button class="action-btn" onclick="updateProduct()">💾 Update Product</button>
+
+        </div><!-- end form-section -->
+
+    </div>
+</div>
+
+<script>
+
+    // ── Step 1: Fetch product by ID from backend ──
+    async function fetchProduct() {
+
+        var id = document.getElementById("searchId").value.trim();
+
+        // Check if ID is entered
+        if (id === "") {
+            document.getElementById("messageArea").innerHTML =
+                '<div class="alert-box">⚠️ Please enter a Product ID.</div>';
+            return;
+        }
+
+        // Send GET request to backend
+        var response = await fetch("/getProduct/" + id);
+
+        // If product not found
+        if (!response.ok) {
+            document.getElementById("messageArea").innerHTML =
+                '<div class="alert-box">❌ No product found with ID ' + id + '.</div>';
+
+            // Hide the form if it was visible before
+            document.getElementById("formSection").style.display = "none";
+            return;
+        }
+
+        // Product found — read the JSON data
+        var product = await response.json();
+
+        // Clear any old message
+        document.getElementById("messageArea").innerHTML = "";
+
+        // Fill the form fields with the product data
+        document.getElementById("productId").value    = product.id;
+        document.getElementById("name").value         = product.name;
+        document.getElementById("category").value     = product.category;
+        document.getElementById("price").value        = product.price;
+        document.getElementById("stock").value        = product.stock;
+        document.getElementById("description").value  = product.description;
+        document.getElementById("imageUrl").value     = product.imageUrl;
+
+        // Show the form section
+        document.getElementById("formSection").style.display = "block";
+    }
+
+
+    // ── Step 2: Send updated product to backend ──
+    async function updateProduct() {
+
+        var id          = document.getElementById("productId").value;
+        var name        = document.getElementById("name").value.trim();
+        var category    = document.getElementById("category").value;
+        var price       = document.getElementById("price").value;
+        var stock       = document.getElementById("stock").value;
+        var description = document.getElementById("description").value.trim();
+        var imageUrl    = document.getElementById("imageUrl").value.trim();
+
+        // Basic check
+        if (name === "" || category === "" || price === "" || stock === "") {
+            document.getElementById("messageArea").innerHTML =
+                '<div class="alert-box">⚠️ Please fill in Name, Category, Price and Stock.</div>';
+            return;
+        }
+
+        // Build updated product object (matches entity fields)
+        var product = {
+            id:          parseInt(id),
+            name:        name,
+            category:    category,
+            price:       parseFloat(price),
+            stock:       parseInt(stock),
+            description: description,
+            imageUrl:    imageUrl
+        };
+
+        // Send PUT request to backend
+        var response = await fetch("http://localhost:8080/admin/products/{id}" + id, {
+            method:  "PUT",
+            headers: { "Content-Type": "application/json" },
+            body:    JSON.stringify(product)
+        });
+
+        var result = await response.text();
+
+        // Show success message
+        document.getElementById("messageArea").innerHTML =
+            '<div class="alert-box">✅ ' + result + '</div>';
+    }
+
+</script>
+
+</body>
+</html>

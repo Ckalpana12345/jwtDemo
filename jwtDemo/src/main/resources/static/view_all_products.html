@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+
+.header-bar {
+    background: #2F3C4F;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-bar h1 { color: #FBB040; font-size: 21px; }
+
+.back-btn {
+    background: #FBB040;
+    color: #2F3C4F;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-btn:hover { background: #e0a030; }
+
+/* ── Main area ── */
+
+.main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ── Top strip ── */
+
+.top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.top-strip h2 { color: #2F3C4F; font-size: 18px; }
+
+.count-badge {
+    background: #506F86;
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ── Table box ── */
+
+.table-box {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* ── Table ── */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead tr { background: #2F3C4F; color: white; }
+
+thead th { padding: 13px 16px; text-align: left; font-size: 13px; }
+
+tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    color: #506F86;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td      { background: #f8faff; }
+
+.td-name  { color: #2F3C4F; font-weight: bold; }
+.td-price { color: #FBB040; font-weight: bold; }
+
+/* Category badge */
+.cat-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e8f0fe;
+    color: #2F3C4F;
+}
+
+/* Empty message */
+.empty-row td {
+    text-align: center;
+    padding: 40px;
+    color: #aaa;
+    font-size: 15px;
+}
+
+/* Error message */
+.error-msg {
+    background: #fff3cd;
+    border-left: 4px solid #FBB040;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #7a5000;
+    font-weight: bold;
+    margin-bottom: 16px;
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .table-box { overflow-x: auto; }
+    table { min-width: 600px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header-bar">
+    <h1>All Products</h1>
+    <a href="product_management.html" class="back-btn">← Back</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="top-strip">
+        <h2>📦 Product List</h2>
+        <span class="count-badge" id="countBadge">Loading...</span>
+    </div>
+
+    <!-- shown if backend is not running -->
+    <div class="error-msg" id="errorMsg">
+        ❌ Could not load products. Make sure your backend server is running.
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr class="empty-row">
+                    <td colspan="6">⏳ Loading products...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+    // Runs automatically when page opens
+    loadAllProducts();
+
+    async function loadAllProducts() {
+
+        try {
+
+            // Step 1: Call backend to get all products
+            var response = await fetch("http://localhost:8080/admin/products");
+
+            // Step 2: If server returned an error
+            if (!response.ok) {
+                showError();
+                return;
+            }
+
+            // Step 3: Convert response to a JS array
+            var products = await response.json();
+
+            // Step 4: Update count badge
+            document.getElementById("countBadge").textContent = products.length + " Products";
+
+            var tbody = document.getElementById("tableBody");
+
+            // Step 5: If no products in database
+            if (products.length === 0) {
+                tbody.innerHTML =
+                    '<tr class="empty-row"><td colspan="6">No products found.</td></tr>';
+                return;
+            }
+
+            // Step 6: Clear loading text
+            tbody.innerHTML = "";
+
+            // Step 7: Add one row per product
+            for (var i = 0; i < products.length; i++) {
+
+                var p   = products[i];
+                var row = document.createElement("tr");
+
+                row.innerHTML =
+                    "<td>" + (i + 1) + "</td>" +
+                    "<td class='td-name'>" + p.name + "</td>" +
+                    "<td><span class='cat-badge'>" + p.category + "</span></td>" +
+                    "<td class='td-price'>$" + parseFloat(p.price).toFixed(2) + "</td>" +
+                    "<td>" + p.stock + "</td>" +
+                    "<td>" + (p.description || "—") + "</td>";
+
+                tbody.appendChild(row);
+            }
+
+        } catch (error) {
+
+            // Step 8: Network / server not running
+            showError();
+        }
+    }
+
+    function showError() {
+        document.getElementById("errorMsg").style.display   = "block";
+        document.getElementById("countBadge").textContent   = "0 Products";
+        document.getElementById("tableBody").innerHTML =
+            '<tr class="empty-row"><td colspan="6">No data to show.</td></tr>';
+    }
+
+</script>
+
+</body>
+</html>

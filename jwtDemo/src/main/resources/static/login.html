@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - Sales Savvy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: #2F3C4F;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar h1 { color: #FBB040; margin: 0; font-size: 20px; }
+    .topbar a  { color: #FBB040; text-decoration: none; font-size: 13px; }
+
+    /* Page center */
+    .page {
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* White card */
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 35px 30px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .card h2 {
+      color: #2F3C4F;
+      margin: 0 0 5px;
+      font-size: 22px;
+    }
+    .card p {
+      color: #506F86;
+      font-size: 13px;
+      margin: 0 0 18px;
+    }
+
+    /* Tab switcher */
+    .tab-row {
+      display: flex;
+      border: 2px solid #2F3C4F;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .tab-row button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      background: white;
+      color: #2F3C4F;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .tab-row button.active {
+      background: #2F3C4F;
+      color: white;
+    }
+    .tab-row button:hover:not(.active) {
+      background: #f0f4f8;
+    }
+
+    /* Restricted area notice */
+    .restricted {
+      background: #fff9e6;
+      border: 1px solid #f5d97a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #7a5a00;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Error box */
+    .error-box {
+      background: #fdecea;
+      border: 1px solid #f5bbb5;
+      border-left: 4px solid #e05c2a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #c0392b;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #2F3C4F;
+      margin-bottom: 4px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    input:focus { border-color: #FBB040; outline: none; }
+    input.red   { border-color: red; }
+
+    button {
+      width: 100%;
+      background: #2F3C4F;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #506F86; }
+
+    .link {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #506F86;
+    }
+    .link a { color: #2F3C4F; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <h1>SalesSavvy</h1>
+    <a href="index.html"> Back to Home</a>
+  </div>
+
+  <!-- FORM -->
+  <div class="page">
+    <div class="card">
+
+      <h2>Sign In</h2>
+      <p>Enter your username and password.</p>
+
+      <!-- Tab buttons: User Login / Admin Login -->
+      <div class="tab-row">
+        <button type="button" id="tabUser"  class="active" onclick="switchTab('user')">User Login</button>
+        <button type="button" id="tabAdmin"              onclick="switchTab('admin')">Admin Login</button>
+      </div>
+
+      <!-- Shown only when Admin tab is selected -->
+      <div class="restricted" id="restrictedMsg">
+         Restricted area - Admin access only.
+      </div>
+
+      <!-- Wrong credentials error -->
+      <div class="error-box" id="errorBox">
+         Wrong username or password. Try again.
+      </div>
+
+      <form onsubmit="doLogin(); return false;">
+
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username" />
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" />
+
+        <button type="submit" id="loginBtn">Sign In</button>
+      </form>
+
+      <div class="link">No account? <a href="register.html">Register here</a></div>
+
+    </div>
+  </div>
+
+  <script>
+    // Default role (will be set properly on load)
+    var selectedRole = "";
+
+    function switchTab(role) {
+
+      if (role === "admin") {
+        selectedRole = "admin";
+
+        document.getElementById("tabAdmin").classList.add("active");
+        document.getElementById("tabUser").classList.remove("active");
+        document.getElementById("restrictedMsg").style.display = "block";
+
+      } else {
+        selectedRole = "customer";
+
+        document.getElementById("tabUser").classList.add("active");
+        document.getElementById("tabAdmin").classList.remove("active");
+        document.getElementById("restrictedMsg").style.display = "none";
+      }
+
+      // Clear inputs
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("errorBox").style.display = "none";
+      document.getElementById("username").classList.remove("red");
+      document.getElementById("password").classList.remove("red");
+    }
+
+    // IMPORTANT: Initialize default tab correctly
+    window.onload = function () {
+      switchTab("user");
+    };
+
+    // Load users
+    var users = JSON.parse(localStorage.getItem("users") || "[]");
+
+    var hasAdmin = false;
+    var hasUser  = false;
+
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].username === "admin") hasAdmin = true;
+      if (users[i].username === "user")  hasUser = true;
+    }
+
+    if (!hasAdmin) {
+      users.push({
+        name: "Admin User",
+        username: "admin",
+        password: "admin123",
+        role: "admin"
+      });
+    }
+
+    if (!hasUser) {
+      users.push({
+        name: "Sales Rep",
+        username: "user",
+        password: "user123",
+        role: "customer"
+      });
+    }
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    function doLogin() {
+
+      var username = document.getElementById("username").value.trim();
+      var password = document.getElementById("password").value;
+
+      document.getElementById("errorBox").style.display = "none";
+      document.getElementById("username").classList.remove("red");
+      document.getElementById("password").classList.remove("red");
+
+      var allUsers = JSON.parse(localStorage.getItem("users") || "[]");
+
+      var found = null;
+
+      for (var i = 0; i < allUsers.length; i++) {
+
+        if (
+          allUsers[i].username === username &&
+          allUsers[i].password === password &&
+          allUsers[i].role === selectedRole
+        ) {
+          found = allUsers[i];
+          break;
+        }
+      }
+
+      // Debug (optional)
+      console.log("Login attempt:", username, selectedRole);
+
+      // Wrong credentials
+      if (!found) {
+        document.getElementById("errorBox").style.display = "block";
+        document.getElementById("username").classList.add("red");
+        document.getElementById("password").classList.add("red");
+        return;
+      }
+
+      // Save session
+      localStorage.setItem(
+        "session",
+        JSON.stringify({
+          name: found.name,
+          username: found.username,
+          role: found.role
+        })
+      );
+
+      document.getElementById("loginBtn").textContent =
+        "✓ Logging in...";
+
+      setTimeout(function () {
+
+        if (found.role === "admin") {
+		  window.location.href = "admin_home.html";
+        } else {
+          window.location.href = "customer_home.html";
+        }
+
+      }, 700);
+    }
+  </script>
+
+</body>
+</html>
